@@ -1,0 +1,23 @@
+cask "katana-desktop@0.22.48" do
+  version "0.22.48"
+  sha256 "a9b5217836d75fd01dede9e9ccb429a75fddc0bf827eb14f7e2bab0775f89eb5"
+
+  url "https://github.com/HiroyukiFuruno/KatanA/releases/download/v0.22.48/KatanA-Desktop-0.22.48.dmg"
+  name "KatanA Desktop"
+  desc "Markdown viewer with live preview, Mermaid diagrams and syntax highlighting"
+  homepage "https://github.com/HiroyukiFuruno/KatanA"
+
+  depends_on macos: :ventura
+
+  app "KatanA Desktop.app"
+
+  # Remove quarantine attribute (required for ad-hoc signed apps without Apple notarization)
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/KatanA Desktop.app"]
+  end
+
+  zap trash: [
+    "~/Library/Caches/com.katana.desktop",
+    "~/Library/Preferences/com.katana.desktop.plist",
+  ]
+end
