@@ -1,0 +1,51 @@
+name: Linux desktop formula
+on:
+  pull_request:
+    paths: ['Formula/katana-desktop*.rb', '.github/workflows/desktop-linux.yml']
+  push:
+    branches: [master]
+    paths: ['Formula/katana-desktop*.rb', '.github/workflows/desktop-linux.yml']
+permissions:
+  contents: read
+jobs:
+  linuxbrew:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - name: Install prerequisites
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -qq
+          apt-get install --no-install-recommends -y curl ca-certificates git file procps g++ make locales
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install and test both formulas
+        shell: bash
+        run: |
+          set -eu
+          prefix=/home/linuxbrew/.linuxbrew
+          repo="$prefix/Homebrew"
+          tap="$repo/Library/Taps/hiroyukifuruno/homebrew-katana"
+          git clone --depth=1 https://github.com/Homebrew/brew.git "$repo"
+          mkdir -p "$prefix/bin" "$tap/Formula"
+          ln -s ../Homebrew/bin/brew "$prefix/bin/brew"
+          version=$(sed -n 's/^  version "\([0-9.]*\)"$/\1/p' Formula/katana-desktop.rb)
+          test -n "$version"
+          cp Formula/katana-desktop{,@"$version"}.rb "$tap/Formula/"
+          chown -R ubuntu:ubuntu /home/linuxbrew
+          runuser -u ubuntu -- env HOME=/home/ubuntu PATH="$prefix/bin:$PATH" \
+            HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_INSTALL_CLEANUP=1 \
+            bash -se -- "$version" <<'LINUX'
+          cd "$HOME"
+          brew --version
+          for package in katana-desktop "katana-desktop@$1"; do
+            name="hiroyukifuruno/katana/$package"
+            # 通常版の削除で信頼設定も消えるため、版指定版の兄弟検索に備える。
+            brew trust --formula hiroyukifuruno/katana/katana-desktop
+            brew install --formula "$name"
+            brew test "$name"
+            brew uninstall --formula "$name"
+          done
+          LINUX

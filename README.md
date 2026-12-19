@@ -95,3 +95,11 @@ Uninstall:
 ```sh
 brew uninstall kml
 ```
+
+### Linux compatibility for 0.22.50
+
+The bundled x86-64 Office worker requires GLIBC_2.43. The published archive's
+worker ran on Ubuntu 26.04 and failed at dynamic loading on Ubuntu 24.04.
+The formula test checks the installed desktop executable and invokes the worker
+with no workspace. A usage diagnostic and exit status 64 confirm that the worker
+loaded and reached its argument parser.
