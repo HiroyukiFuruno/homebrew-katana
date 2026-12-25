@@ -27,7 +27,7 @@ jobs:
           set -eu
           prefix=/home/linuxbrew/.linuxbrew
           repo="$prefix/Homebrew"
-          tap="$repo/Library/Taps/hiroyukifuruno/homebrew-katana"
+          tap="$repo/Library/Taps/yukiyukiyukihiro/homebrew-katana"
           git clone --depth=1 https://github.com/Homebrew/brew.git "$repo"
           mkdir -p "$prefix/bin" "$tap/Formula"
           ln -s ../Homebrew/bin/brew "$prefix/bin/brew"
@@ -41,9 +41,9 @@ jobs:
           cd "$HOME"
           brew --version
           for package in katana-desktop "katana-desktop@$1"; do
-            name="hiroyukifuruno/katana/$package"
+            name="yukiyukiyukihiro/katana/$package"
             # 通常版の削除で信頼設定も消えるため、版指定版の兄弟検索に備える。
-            brew trust --formula hiroyukifuruno/katana/katana-desktop
+            brew trust --formula yukiyukiyukihiro/katana/katana-desktop
             brew install --formula "$name"
             brew test "$name"
             brew uninstall --formula "$name"

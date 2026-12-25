@@ -2,10 +2,10 @@ cask "katana-desktop@0.22.9" do
   version "0.22.9"
   sha256 "06528fc21074ef41f7e81bc82c047ec8adaa674aec451bb02ad5304bc455f00a"
 
-  url "https://github.com/HiroyukiFuruno/KatanA/releases/download/v0.22.9/KatanA-Desktop-0.22.9.dmg"
+  url "https://github.com/yukiyukiyukihiro/KatanA/releases/download/v0.22.9/KatanA-Desktop-0.22.9.dmg"
   name "KatanA Desktop"
   desc "Markdown viewer with live preview, Mermaid diagrams and syntax highlighting"
-  homepage "https://github.com/HiroyukiFuruno/KatanA"
+  homepage "https://github.com/yukiyukiyukihiro/KatanA"
 
   depends_on macos: :ventura
 
