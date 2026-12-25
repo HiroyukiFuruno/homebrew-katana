@@ -1,23 +1,23 @@
 <p align="center">
-  <img src="https://github.com/HiroyukiFuruno/KatanA/raw/master/assets/icon.iconset/icon_128x128.png" width="96" alt="KatanA">
+  <img src="https://github.com/yukiyukiyukihiro/KatanA/raw/master/assets/icon.iconset/icon_128x128.png" width="96" alt="KatanA">
 </p>
 
 <h1 align="center">homebrew-katana</h1>
 
 <p align="center">
-  Homebrew tap for <a href="https://github.com/HiroyukiFuruno/KatanA">KatanA Desktop</a> and <a href="https://github.com/HiroyukiFuruno/katana-markdown-linter">kml</a>.
+  Homebrew tap for <a href="https://github.com/yukiyukiyukihiro/KatanA">KatanA Desktop</a> and <a href="https://github.com/yukiyukiyukihiro/katana-markdown-linter">kml</a>.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/homebrew-tap-orange?logo=homebrew" alt="Homebrew Tap">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey" alt="Platform">
-  <a href="https://github.com/HiroyukiFuruno/KatanA/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://github.com/yukiyukiyukihiro/KatanA/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
 ## Tap
 
 ```sh
-brew tap HiroyukiFuruno/katana
+brew tap yukiyukiyukihiro/katana
 ```
 
 ---
