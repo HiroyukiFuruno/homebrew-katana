@@ -18,7 +18,7 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install --no-install-recommends -y curl ca-certificates git file procps g++ make locales
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install and test both formulas
@@ -28,7 +28,8 @@ jobs:
           prefix=/home/linuxbrew/.linuxbrew
           repo="$prefix/Homebrew"
           tap="$repo/Library/Taps/yukiyukiyukihiro/homebrew-katana"
-          git clone --depth=1 https://github.com/Homebrew/brew.git "$repo"
+          git clone --depth=1 --branch 7.0.22 https://github.com/Homebrew/brew.git "$repo"
+          test "$(git -C "$repo" rev-parse HEAD)" = "32a8866f741cf6a8768c5ce368005f2c52a9b1f0"
           mkdir -p "$prefix/bin" "$tap/Formula"
           ln -s ../Homebrew/bin/brew "$prefix/bin/brew"
           version=$(sed -n 's/^  version "\([0-9.]*\)"$/\1/p' Formula/katana-desktop.rb)
